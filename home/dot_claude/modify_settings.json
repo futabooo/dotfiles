@@ -117,12 +117,18 @@ MANAGED=$(cat <<'JSON'
       "Bash(gh status:*)",
       "Bash(gh workflow list:*)",
       "Bash(gh workflow view:*)",
-      "mcp__pencil"
+      "mcp__pencil__get_app_state",
+      "mcp__pencil__get_style",
+      "mcp__pencil__read_skill"
     ],
     "ask": [
       "Bash(gh api *)",
+      "Bash(gh repo create *)",
       "Bash(gh repo edit *)",
-      "Bash(gh ruleset *)",
+      "Bash(gh repo fork *)",
+      "Bash(gh gist create *)",
+      "Bash(gh release create *)",
+      "Bash(gh release upload *)",
       "Bash(gh secret *)",
       "Bash(gh variable *)",
       "Bash(curl *)",
@@ -131,11 +137,26 @@ MANAGED=$(cat <<'JSON'
       "Bash(bunx wrangler *)",
       "Bash(npx wrangler *)",
       "Bash(bun run deploy*)"
-    ]
+    ],
+    "deny": [
+      "Read(~/.claude.json)",
+      "Read(~/.ssh/id_*)",
+      "Read(~/.aws/**)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.config/configstore/**)",
+      "Read(~/.config/.wrangler/**)",
+      "Read(~/.config/op/**)",
+      "Read(~/.config/1Password/**)",
+      "Read(~/Library/Application Support/dart/pub-credentials.json)"
+    ],
+    "disableBypassPermissionsMode": "disable"
   },
   "plansDirectory": "./.plans",
   "sandbox": {
     "enabled": true,
+    "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true,
     "excludedCommands": [
@@ -156,10 +177,30 @@ MANAGED=$(cat <<'JSON'
         "~/android",
         "~/.android",
         "~/.gradle",
-        "~/.m2",
+        "~/.m2/repository",
         "~/.konan",
         "/tmp/android-futabooo",
-        "~/.crit"
+        "~/.crit",
+        "~/.local/state/mise/tracked-configs",
+        "~/.cache/gh",
+        "~/.bun/install/cache",
+        "~/.cargo/registry",
+        "~/.cargo/git",
+        "~/.cargo/.package-cache",
+        "~/.cargo/.package-cache-mutate",
+        "~/.cargo/.global-cache"
+      ],
+      "denyWrite": [
+        "~/android/emulator",
+        "~/android/platform-tools",
+        "~/android/cmdline-tools",
+        "~/.pub-cache/bin",
+        "~/.pub-cache/global_packages",
+        "~/.gradle/init.d",
+        "~/.gradle/init.gradle",
+        "~/.gradle/init.gradle.kts",
+        "~/.gradle/gradle.properties",
+        "~/.cocoapods/config.yaml"
       ]
     },
     "network": {
@@ -178,7 +219,16 @@ MANAGED=$(cat <<'JSON'
         "plugins.gradle.org",
         "repo.maven.apache.org",
         "repo1.maven.org",
-        "jitpack.io"
+        "jitpack.io",
+        "codeload.github.com",
+        "objects.githubusercontent.com",
+        "raw.githubusercontent.com",
+        "release-assets.githubusercontent.com",
+        "plugins-artifacts.gradle.org",
+        "registry.npmjs.org",
+        "crates.io",
+        "index.crates.io",
+        "static.crates.io"
       ],
       "allowMachLookup": [
         "com.apple.trustd.agent",
