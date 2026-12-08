@@ -28,6 +28,7 @@ MANAGED=$(cat <<'JSON'
     "firebase@firebase": true,
     "frontend-design@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
+    "swift-lsp@claude-plugins-official": true,
     "crit@crit": true,
     "dart-flutter@dart-flutter": true,
     "mobile-mcp@mobile-mcp": true,
@@ -38,6 +39,12 @@ MANAGED=$(cat <<'JSON'
     "MOBILEMCP_DISABLE_TELEMETRY": "1"
   },
   "extraKnownMarketplaces": {
+    "cursor-plugins": {
+      "source": {
+        "repo": "cursor/plugins",
+        "source": "github"
+      }
+    },
     "chrome-devtools-plugins": {
       "source": {
         "repo": "ChromeDevTools/chrome-devtools-mcp",
@@ -76,15 +83,16 @@ MANAGED=$(cat <<'JSON'
     }
   },
   "modelSettings": {
-    "claude-fable-5-1": {
-      "effortLevel": "medium"
-    },
-    "claude-opus-5": {
-      "effortLevel": "medium"
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
+    "claude-fable-5": { "autoCompactWindow": 1000000 },
+    "claude-fable-5-1": { "effortLevel": "medium", "autoCompactWindow": 1000000 },
+    "claude-fable-5-2": { "autoCompactWindow": 1000000 },
+    "claude-haiku-5-5": { "autoCompactWindow": 1000000 },
+    "claude-opus-4-7": { "autoCompactWindow": 1000000 },
+    "claude-opus-4-8": { "autoCompactWindow": 1000000 },
+    "claude-opus-5": { "effortLevel": "medium", "autoCompactWindow": 1000000 },
+    "claude-opus-5-5": { "effortLevel": "high", "autoCompactWindow": 1000000 },
+    "claude-sonnet-5": { "autoCompactWindow": 1000000 },
+    "claude-sonnet-5-5": { "autoCompactWindow": 1000000 }
   },
   "permissions": {
     "allow": [
@@ -117,30 +125,54 @@ MANAGED=$(cat <<'JSON'
       "Bash(gh status:*)",
       "Bash(gh workflow list:*)",
       "Bash(gh workflow view:*)",
-      "mcp__pencil"
+      "mcp__pencil__get_app_state",
+      "mcp__pencil__get_style",
+      "mcp__pencil__read_skill"
     ],
     "ask": [
       "Bash(gh api *)",
+      "Bash(gh repo create *)",
       "Bash(gh repo edit *)",
-      "Bash(gh ruleset *)",
+      "Bash(gh repo fork *)",
+      "Bash(gh gist create *)",
+      "Bash(gh release create *)",
+      "Bash(gh release upload *)",
       "Bash(gh secret *)",
       "Bash(gh variable *)",
-      "Bash(curl *)",
-      "Bash(wget *)",
       "Bash(wrangler *)",
       "Bash(bunx wrangler *)",
       "Bash(npx wrangler *)",
       "Bash(bun run deploy*)"
-    ]
+    ],
+    "deny": [
+      "Read(~/.claude.json)",
+      "Read(~/.ssh/id_*)",
+      "Read(~/.aws/**)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.config/configstore/**)",
+      "Read(~/.config/.wrangler/**)",
+      "Read(~/.config/op/**)",
+      "Read(~/.config/1Password/**)",
+      "Read(~/Library/Application Support/dart/pub-credentials.json)"
+    ],
+    "disableBypassPermissionsMode": "disable"
   },
   "plansDirectory": "./.plans",
   "sandbox": {
     "enabled": true,
+    "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true,
     "excludedCommands": [
-      "emulator *",
-      "open -a Simulator*"
+      "emulator -list-avds",
+      "emulator -avd Pixel_8_API_34",
+      "emulator -avd Pixel_8_Pro_API_34",
+      "emulator -avd Tablet_API_34",
+      "emulator -avd Television_1080p",
+      "emulator -avd Wear_OS_XL_Round",
+      "open -a Simulator"
     ],
     "filesystem": {
       "allowWrite": [
@@ -156,10 +188,30 @@ MANAGED=$(cat <<'JSON'
         "~/android",
         "~/.android",
         "~/.gradle",
-        "~/.m2",
+        "~/.m2/repository",
         "~/.konan",
         "/tmp/android-futabooo",
-        "~/.crit"
+        "~/.crit",
+        "~/.local/state/mise/tracked-configs",
+        "~/.cache/gh",
+        "~/.bun/install/cache",
+        "~/.cargo/registry",
+        "~/.cargo/git",
+        "~/.cargo/.package-cache",
+        "~/.cargo/.package-cache-mutate",
+        "~/.cargo/.global-cache"
+      ],
+      "denyWrite": [
+        "~/android/emulator",
+        "~/android/platform-tools",
+        "~/android/cmdline-tools",
+        "~/.pub-cache/bin",
+        "~/.pub-cache/global_packages",
+        "~/.gradle/init.d",
+        "~/.gradle/init.gradle",
+        "~/.gradle/init.gradle.kts",
+        "~/.gradle/gradle.properties",
+        "~/.cocoapods/config.yaml"
       ]
     },
     "network": {
@@ -170,7 +222,6 @@ MANAGED=$(cat <<'JSON'
         "*.github.com",
         "pub.dev",
         "*.pub.dev",
-        "storage.googleapis.com",
         "cdn.cocoapods.org",
         "dl.google.com",
         "maven.google.com",
@@ -178,7 +229,16 @@ MANAGED=$(cat <<'JSON'
         "plugins.gradle.org",
         "repo.maven.apache.org",
         "repo1.maven.org",
-        "jitpack.io"
+        "jitpack.io",
+        "codeload.github.com",
+        "objects.githubusercontent.com",
+        "raw.githubusercontent.com",
+        "release-assets.githubusercontent.com",
+        "plugins-artifacts.gradle.org",
+        "registry.npmjs.org",
+        "crates.io",
+        "index.crates.io",
+        "static.crates.io"
       ],
       "allowMachLookup": [
         "com.apple.trustd.agent",

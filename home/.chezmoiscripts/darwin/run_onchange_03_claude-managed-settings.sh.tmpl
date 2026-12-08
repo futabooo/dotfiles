@@ -1,0 +1,34 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# GitHubのCIの時は設置しない
+{{ if or (eq .chezmoi.username "takahiro.futagawa") (eq .chezmoi.username "futabooo") }}
+# Claude Code の managed settings に allowUnsandboxedCommands: false を置いて、
+# サンドボックスを admin-required にする。~/.claude/settings.json の false だけでは
+# admin-required にならず、clone したリポジトリの .claude/settings*.json が
+# sandbox.enabled: false や allowWrite / allowedDomains / excludedCommands で
+# サンドボックスを緩められてしまう。admin-required のあいだはそれらを無視する。
+# 書き込みには root が要るので、内容が変わったときだけ sudo で置き直す。
+dir="/Library/Application Support/ClaudeCode/managed-settings.d"
+file="$dir/50-sandbox.json"
+content='{
+  "sandbox": {
+    "allowUnsandboxedCommands": false
+  }
+}'
+
+if [[ -f "$file" ]] && [[ "$(cat "$file")" == "$content" ]]; then
+  echo "Claude managed sandbox settings are up to date, skipping."
+else
+  echo "Writing $file (sudo password required) ..."
+  tmpfile="$(mktemp)"
+  printf '%s\n' "$content" > "$tmpfile"
+  sudo install -d -m 755 -o root -g wheel "$dir"
+  sudo install -m 644 -o root -g wheel "$tmpfile" "$file"
+  rm -f "$tmpfile"
+  echo "Done."
+fi
+{{ end }}
+{{ end -}}
