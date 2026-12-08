@@ -139,8 +139,6 @@ MANAGED=$(cat <<'JSON'
       "Bash(gh release upload *)",
       "Bash(gh secret *)",
       "Bash(gh variable *)",
-      "Bash(curl *)",
-      "Bash(wget *)",
       "Bash(wrangler *)",
       "Bash(bunx wrangler *)",
       "Bash(npx wrangler *)",
