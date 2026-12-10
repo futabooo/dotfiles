@@ -165,6 +165,9 @@ MANAGED=$(cat <<'JSON'
     "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true,
+    "credentials": {
+      "preset": "standard"
+    },
     "excludedCommands": [
       "emulator -list-avds",
       "emulator -avd Pixel_8_API_34",
