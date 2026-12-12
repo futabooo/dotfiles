@@ -2,6 +2,10 @@ name: Test install
 
 on: push
 
+# Run install はサードパーティのインストールスクリプトに GITHUB_TOKEN を渡すので、権限を読み取りだけに絞る
+permissions:
+  contents: read
+
 jobs:
   test:
     strategy:
@@ -18,5 +22,7 @@ jobs:
         sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
 
     - name: Run install
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: |
         "$HOME/.local/bin/chezmoi" init --apply --source "$GITHUB_WORKSPACE"
