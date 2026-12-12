@@ -4,8 +4,10 @@
 set -euo pipefail
 
 echo "Installing packages ..."
+# crate.sh は最新リリースを GitHub API で引く。CI ランナーは IP を共有していて
+# 認証なしだとレート制限の 403 で落ちるので、GITHUB_TOKEN があれば sudo 越しに渡す
 curl --proto '=https' -fLsS https://rossmacarthur.github.io/install/crate.sh \
-    | sudo bash -s -- --repo rossmacarthur/sheldon --to /usr/local/bin
+    | sudo --preserve-env=GITHUB_TOKEN bash -s -- --repo rossmacarthur/sheldon --to /usr/local/bin
 
 curl -sS https://starship.rs/install.sh | sh -s -- --yes
 
