@@ -33,7 +33,9 @@ MANAGED=$(cat <<'JSON'
     "dart-flutter@dart-flutter": true,
     "mobile-mcp@mobile-mcp": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "ruminate@ruminate": true
+    "ruminate@ruminate": true,
+    "slack@claude-plugins-official": true,
+    "pstack@cursor-plugins": true
   },
   "env": {
     "MOBILEMCP_DISABLE_TELEMETRY": "1"
@@ -83,16 +85,16 @@ MANAGED=$(cat <<'JSON'
     }
   },
   "modelSettings": {
-    "claude-fable-5": { "autoCompactWindow": 1000000 },
-    "claude-fable-5-1": { "effortLevel": "medium", "autoCompactWindow": 1000000 },
-    "claude-fable-5-2": { "autoCompactWindow": 1000000 },
-    "claude-haiku-5-5": { "autoCompactWindow": 1000000 },
-    "claude-opus-4-7": { "autoCompactWindow": 1000000 },
-    "claude-opus-4-8": { "autoCompactWindow": 1000000 },
-    "claude-opus-5": { "effortLevel": "medium", "autoCompactWindow": 1000000 },
-    "claude-opus-5-5": { "effortLevel": "high", "autoCompactWindow": 1000000 },
-    "claude-sonnet-5": { "autoCompactWindow": 1000000 },
-    "claude-sonnet-5-5": { "autoCompactWindow": 1000000 }
+    "claude-fable-5": { "autoCompactWindow": "auto" },
+    "claude-fable-5-1": { "effortLevel": "medium", "autoCompactWindow": "auto" },
+    "claude-fable-5-2": { "autoCompactWindow": "auto" },
+    "claude-haiku-5-5": { "autoCompactWindow": "auto" },
+    "claude-opus-4-7": { "autoCompactWindow": "auto" },
+    "claude-opus-4-8": { "autoCompactWindow": "auto" },
+    "claude-opus-5": { "effortLevel": "medium", "autoCompactWindow": "auto" },
+    "claude-opus-5-5": { "effortLevel": "high", "autoCompactWindow": "auto" },
+    "claude-sonnet-5": { "autoCompactWindow": "auto" },
+    "claude-sonnet-5-5": { "autoCompactWindow": "auto" }
   },
   "permissions": {
     "allow": [
@@ -180,6 +182,7 @@ MANAGED=$(cat <<'JSON'
     "filesystem": {
       "allowWrite": [
         "~/.local/share/mise/installs/flutter",
+        "~/fvm",
         "~/.pub-cache",
         "~/.dart-tool",
         "~/.config/flutter",
