@@ -180,6 +180,7 @@ MANAGED=$(cat <<'JSON'
     "filesystem": {
       "allowWrite": [
         "~/.local/share/mise/installs/flutter",
+        "~/fvm",
         "~/.pub-cache",
         "~/.dart-tool",
         "~/.config/flutter",
